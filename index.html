@@ -1,474 +1,466 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Bibliografía - Pablo Mera & Vanina Vergara</title>
-    <style>
-        :root {
-            --primary: #1a4d7a;
-            --primary-light: #2a7cb5;
-            --accent: #00d9ff;
-            --accent-light: #4df5ff;
-            --text: #ffffff;
-            --text-secondary: #e0e0e0;
-            --success: #00ff88;
-            --warning: #ffaa00;
-            --bg-gradient: linear-gradient(135deg, #0a1f3a 0%, #1a4d7a 50%, #0d2a47 100%);
-            --safe-top: env(safe-area-inset-top, 0px);
-            --safe-bottom: env(safe-area-inset-bottom, 0px);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bibliografía</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #000;
+    background: linear-gradient(135deg, #f4f5f7 0%, #d9dce1 40%, #f7f8fa 60%, #c5c9d0 100%);
+    background-attachment: fixed; min-height: 100vh;
+    padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  h1, h2 { text-align: center; margin: 12px 0; line-height: 1.2; }
+  h1 { font-size: clamp(1.4rem, 5vw, 2rem); }
+  h2 { font-size: clamp(1.05rem, 4vw, 1.5rem); }
+  .page { display: none; min-height: 100vh; padding: 16px; background-size: cover; background-position: center; }
+  .page.active { display: block; }
+  .panel { background: rgba(255,255,255,.93); border: 3px solid #111; border-radius: 16px; padding: 16px; max-width: 540px; margin: 0 auto; }
+  .sub { text-align: center; margin: 4px 0; font-weight: 600; }
+  .lines { border: 0; border-top: 3px solid #111; margin: 14px 0; }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  /* Split-text title: letters rise in with a stagger */
+  .split span { display: inline-block; opacity: 0; transform: translateY(12px);
+    animation: rise .6s cubic-bezier(.22,1,.36,1) forwards; animation-delay: calc(var(--i) * 35ms); }
+  @keyframes rise { to { opacity: 1; transform: none; } }
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: var(--bg-gradient);
-            color: var(--text);
-            scroll-padding-top: var(--safe-top);
-            padding-top: var(--safe-top);
-            padding-bottom: var(--safe-bottom);
-        }
+  /* 3D sparkling button */
+  .btn { position: relative; display: block; overflow: hidden; text-align: center; text-decoration: none;
+    color: #000; font-weight: 700; padding: 14px 12px; margin: 12px auto; max-width: 360px;
+    background: linear-gradient(#ffffff, #cfd3da); border: 2px solid #000; border-radius: 14px;
+    box-shadow: 0 6px 0 #6b7078, 0 10px 16px rgba(0,0,0,.35); transition: transform .15s ease; }
+  .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #6b7078; }
+  .btn::after, .tile::after { content: ""; position: absolute; top: 0; left: -75%; width: 50%; height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,.95), transparent); animation: shine 2.8s ease-in-out infinite; pointer-events: none; }
+  @keyframes shine { to { left: 130%; } }
 
-        body::before {
-            content: "";
-            position: fixed;
-            inset: 0 0 auto;
-            height: var(--safe-top);
-            background: var(--bg-gradient);
-            z-index: 10;
-        }
+  /* Alternating content (images / words / flags) */
+  .alt { display: inline-grid; vertical-align: middle; }
+  .alt > span { grid-area: 1 / 1; opacity: 0; transition: opacity .5s ease; display: flex; align-items: center; justify-content: center; }
+  .alt > span.on { opacity: 1; }
+  .alt img { max-height: 64px; max-width: 100%; border-radius: 8px; border: 2px solid #000; }
+  .flagscroll { display: block; overflow: hidden; white-space: nowrap; font-size: 1.4rem; }
+  .flagscroll .track { display: inline-block; animation: scrollx 6s linear infinite; }
+  @keyframes scrollx { to { transform: translateX(-50%); } }
 
-        body {
-            overflow-x: hidden;
-        }
+  /* Link list */
+  .links { list-style: none; padding: 0; margin: 0; }
+  .links a { display: block; padding: 10px 8px; color: #000; border-bottom: 2px solid #1a1a1a; font-weight: 600; word-break: break-word; }
 
-        .page-container {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
-            align-items: center;
-            padding: 20px 16px calc(20px + var(--safe-bottom));
-            background: var(--bg-gradient);
-        }
+  /* Image tiles (3D square buttons) */
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 420px; margin: 12px auto; }
+  .grid.one { grid-template-columns: 1fr; max-width: 200px; }
+  .tile { position: relative; display: block; aspect-ratio: 1 / 1; border: 2px solid #000; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 5px 0 #6b7078, 0 8px 12px rgba(0,0,0,.3); background: #fff; }
+  .tile .alt { width: 100%; height: 100%; display: grid; }
+  .tile .alt > span { width: 100%; height: 100%; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; border: 0; border-radius: 0; max-height: none; }
+  .word { font-weight: 800; background: #fff; color: #000; padding: 6px; border-radius: 6px; font-size: .9rem; text-align: center; }
+  .footer-nav { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  .footer-nav .btn { flex: 1 1 150px; }
+  .vpn-note { text-align: center; font-size: .9rem; font-weight: 700; margin-top: 16px; }
+  .home-btn img { max-height: 56px; }
 
-        h1 {
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 30px;
-            margin-top: 20px;
-            letter-spacing: 2px;
-            animation: fadeInDown 0.8s ease-out;
-            text-shadow: 0 4px 15px rgba(0, 217, 255, 0.4);
-            color: var(--accent);
-            font-weight: 700;
-        }
-
-        @keyframes fadeInDown {
-            from {
-                opacity: 0;
-                transform: translateY(-30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Main CTA Button */
-        .main-cta {
-            width: 280px;
-            height: 80px;
-            margin-bottom: 40px;
-            perspective: 1000px;
-            animation: scaleIn 0.6s ease-out 0.3s both;
-        }
-
-        @keyframes scaleIn {
-            from {
-                opacity: 0;
-                transform: scale(0.8);
-            }
-            to {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .btn-3d {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: none;
-            border-radius: 15px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: var(--text);
-            overflow: hidden;
-            box-shadow: 
-                0 10px 30px rgba(0, 217, 255, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2),
-                0 0 40px rgba(0, 217, 255, 0.1);
-            background: linear-gradient(135deg, #0066cc 0%, #0099ff 100%);
-        }
-
-        .btn-3d:before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .btn-3d:after {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 20px 20px;
-            animation: sparkle 4s linear infinite;
-        }
-
-        @keyframes sparkle {
-            0% { transform: translate(0, 0); }
-            100% { transform: translate(25px, 25px); }
-        }
-
-        .btn-3d:hover {
-            transform: translateY(-8px) rotateX(10deg);
-            box-shadow: 
-                0 20px 50px rgba(0, 217, 255, 0.5),
-                inset 0 1px 0 rgba(255, 255, 255, 0.3),
-                0 0 60px rgba(0, 217, 255, 0.3);
-        }
-
-        .btn-3d:active {
-            transform: translateY(-2px) rotateX(5deg);
-        }
-
-        .btn-3d img {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-right: 12px;
-            filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.3));
-        }
-
-        .btn-3d span {
-            display: inline-block;
-            letter-spacing: 1px;
-            font-size: 0.9rem;
-        }
-
-        /* Grid Table */
-        .grid-container {
-            width: 100%;
-            max-width: 600px;
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
-            margin-bottom: 40px;
-            animation: fadeIn 0.8s ease-out 0.5s both;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-
-        .grid-item {
-            aspect-ratio: 1;
-            position: relative;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 
-                0 8px 25px rgba(0, 0, 0, 0.3),
-                inset 0 1px 0 rgba(255, 255, 255, 0.1);
-            transform: translateZ(0);
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            cursor: pointer;
-        }
-
-        .grid-item:hover {
-            transform: translateY(-12px) scale(1.05);
-            box-shadow: 
-                0 15px 40px rgba(0, 217, 255, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-        }
-
-        .grid-item::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-            background-size: 15px 15px;
-            animation: sparkle 5s linear infinite;
-            z-index: 1;
-        }
-
-        .grid-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.4s ease;
-        }
-
-        .grid-item:hover img {
-            transform: scale(1.1);
-            filter: brightness(1.2);
-        }
-
-        .grid-item a {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            border-radius: 12px;
-            z-index: 2;
-        }
-
-        /* Language/Category Buttons */
-        .button-row {
-            width: 100%;
-            max-width: 600px;
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            margin-bottom: 40px;
-            animation: fadeInUp 0.8s ease-out 0.7s both;
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .btn-category {
-            flex: 1;
-            height: 70px;
-            border: 2px solid var(--accent);
-            border-radius: 12px;
-            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(0, 153, 255, 0.1) 100%);
-            color: var(--accent);
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-            position: relative;
-            overflow: hidden;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
-        }
-
-        .btn-category::before {
-            content: "";
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-            background-size: 15px 15px;
-            animation: sparkle 4s linear infinite;
-        }
-
-        .btn-category:hover {
-            transform: translateY(-6px);
-            box-shadow: 
-                0 10px 35px rgba(0, 217, 255, 0.4),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2) 0%, rgba(0, 153, 255, 0.2) 100%);
-            border-color: var(--accent-light);
-        }
-
-        .btn-category span {
-            position: relative;
-            z-index: 2;
-        }
-
-        /* Responsive */
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 1.8rem;
-                margin-bottom: 20px;
-            }
-
-            .grid-container {
-                gap: 12px;
-                max-width: 100%;
-            }
-
-            .button-row {
-                flex-wrap: wrap;
-                margin-bottom: 20px;
-            }
-
-            .btn-category {
-                flex: 0 1 calc(50% - 8px);
-                height: 60px;
-                font-size: 0.85rem;
-            }
-
-            .main-cta {
-                width: 260px;
-                height: 70px;
-                margin-bottom: 30px;
-            }
-
-            .btn-3d {
-                font-size: 0.95rem;
-            }
-
-            .btn-3d img {
-                width: 50px;
-                height: 50px;
-            }
-        }
-
-        @media (max-width: 360px) {
-            h1 {
-                font-size: 1.5rem;
-            }
-
-            .grid-container {
-                gap: 10px;
-            }
-
-            .main-cta {
-                width: 240px;
-                height: 65px;
-            }
-
-            .btn-category {
-                height: 55px;
-                font-size: 0.75rem;
-                letter-spacing: 0.5px;
-            }
-        }
-    </style>
+  @media (prefers-reduced-motion: reduce) {
+    .split span, .btn::after, .tile::after, .flagscroll .track { animation: none; opacity: 1; transform: none; }
+  }
+</style>
 </head>
 <body>
-    <audio id="bgMusic" autoplay loop preload="auto" style="display:none;">
-        <source src="eydis.aac" type="audio/aac">
-        Your browser does not support the audio element.
-    </audio>
 
-    <div class="page-container">
-        <h1>BIBLIOGRAFÍA</h1>
+<audio id="bgm" src="eydis.aac" loop preload="auto"></audio>
 
-        <!-- Main CTA Button -->
-        <div class="main-cta">
-            <a href="http://wa.link/21ft32" target="_blank" class="btn-3d">
-                <img src="py.jpg" alt="Paraguay">
-                <span>AHORA<br>EN PARAGUAY</span>
-            </a>
-        </div>
+<main id="app"></main>
 
-        <!-- Grid Table -->
-        <div class="grid-container">
-            <div class="grid-item">
-                <img src="vesp.jpg" alt="Cuando la familia se rompe en silencio">
-                <a href="page2.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="pesp.jpg" alt="Manual del Inadaptado Lúcido">
-                <a href="page3.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="lamp.jpg" alt="El Jardín de los que Volvieron">
-                <a href="page4.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="EJDL.jpg" alt="El Jardín de Luma">
-                <a href="page5.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="crc.jpg" alt="Caracol - Menú de Autor">
-                <a href="page6.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="CRCENG.png" alt="Caracol - Author's Menu">
-                <a href="page7.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="veng.jpg" alt="When Families Fracture in Silence">
-                <a href="page8.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="peng.jpg" alt="The Lucid Misfit's Handbook">
-                <a href="page9.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="lnqaac.png" alt="La Niña que Aprendió a Callar">
-                <a href="page10.html"></a>
-            </div>
-            <div class="grid-item">
-                <img src="dlc.png" alt="Desde las Cicatrices">
-                <a href="page11.html"></a>
-            </div>
-        </div>
+<script>
+const WA = "http://wa.link/21ft32";
+const VPN = true;
 
-        <!-- Language/Category Buttons -->
-        <div class="button-row">
-            <a href="page2.html" class="btn-category">
-                <span>🇪🇸 ESPAÑOL</span>
-            </a>
-            <a href="page7.html" class="btn-category">
-                <span>🇬🇧 ENGLISH</span>
-            </a>
-        </div>
-    </div>
+/* Tile format: [image or [images], url, words-or-null, alt-text] */
+const SITE = {
+2: { bg: "vesp.jpg", title: "CUANDO LA FAMILIA SE ROMPE EN SILENCIO",
+  sub: ["La historia jamás contada de una mujer que se negó a desaparecer", "Autora: Vanina Vergara"],
+  links: [
+    ["Reseña hablada", "https://open.spotify.com/episode/0NPQyJXWyQDAiU5YjKMuTu"],
+    ["* NUEVO* PARA COMPRAR ESTE LIBRO EN PARAGUAY", WA],
+    ["Si te interesa mi historia conversemos por Whatsapp", "https://calendar.app.google/qPbm4PQfsSatFHAV9"],
+    ["Kindle Version", "https://www.amazon.com/dp/B0GX32NHDV"],
+    ["Tapa Blanda", "https://www.amazon.com/CUANDO-FAMILIA-ROMPE-SILENCIO-desaparecer/dp/B0GXK7J5GJ/ref=tmm_pap_swatch₀"],
+    ["Tapa Dura", "https://www.amazon.com/CUANDO-FAMILIA-ROMPE-SILENCIO-desaparecer/dp/B0GXRZ1356/ref=tmm_hrd_swatch₀"],
+    ["Leer Gratis", "https://www.amazon.com/CUANDO-FAMILIA-ROMPE-SILENCIO-desaparecer/dp/B0GXRZ1356/ref=cm_cr_arp_d_product_top?ie=UTF8&asin=B0GXRZ1356&revisionId=&format=4&depth=1"],
+    ["Hacer Reviews", "https://www.amazon.com/product-reviews/B0GXRZ1356/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Podcasts y Música", "https://open.spotify.com/user/317ykrwrwfzqf42uw75bcp3awzqi/playlists"],
+    ["Goodreads", "https://www.goodreads.com/book/show/251226179-cuando-la-familia-se-rompe-en-silencio"],
+    ["Sobre el Autor", "https://www.amazon.com/stores/author/B0GX6FYBXK/allbooks?ingress=0&visitId=eb5af085-1ace-48ee-9c61-d47621676faa&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=cc3fa529-e2e6-4fce-8dd8-10e038c3bc76"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/CUANDO-FAMILIA-ROMPE-SILENCIO-desaparecer/dp/B0GXK7J5GJ/ref=tmm_pap_swatch₀"],
+    ["amazonjp.jpeg", "https://www.amazon.co.jp/CUANDO-FAMILIA-ROMPE-SILENCIO-desaparecer-ebook/dp/B0GX32NHDV/ref=sr_1_1"],
+    ["mercadolibre.png", "https://www.mercadolibre.com.ar/cod1356-cuando-la-familia-se-rompe-en-silencio-la-historia/up/MLAU3933325251"],
+    ["py.jpg", WA]
+  ], nav: [3, 1] },
 
-    <script>
-        // Ensure audio plays
-        const audio = document.getElementById('bgMusic');
-        audio.addEventListener('canplay', () => {
-            audio.play().catch(e => console.log('Audio autoplay blocked:', e));
-        });
+3: { bg: "pesp.jpg", title: "MANUAL DEL INADAPTADO LÚCIDO",
+  sub: ["No encajar es una Ventaja. Un manual para pensar mejor y vivir libre", "Autor: Pablo Mera"],
+  links: [
+    ["* NUEVO* PARA COMPRAR ESTE LIBRO EN PARAGUAY", WA],
+    ["Reseña hablada", "https://open.spotify.com/episode/68ViKPcRmymkiRUbdKDO9d?nd=1&dlsi=47136d4ef78a4afa"],
+    ["Si te interesan mis ideas conversemos por Google Meet", "https://calendar.app.google/KHzX46haiRjtQo6Y9"],
+    ["Kindle Version", "https://www.amazon.com/dp/B0GX9ZZPCL"],
+    ["Tapa Blanda", "https://www.amazon.com/MANUAL-DEL-INADAPTADO-L%C3%9ACIDO-encajar/dp/B0GYYXMR9G/ref=tmm_pap_swatch₀"],
+    ["Tapa Dura", "https://www.amazon.com/MANUAL-DEL-INADAPTADO-L%C3%9ACIDO-encajar/dp/B0GYZ4D8WN/ref=tmm_hrd_swatch₀"],
+    ["Leer Gratis", "https://www.amazon.com/dp/B0GYZ4D8WN?asin=B0GYZ4D8WN&revisionId=&format=4&depth=1"],
+    ["Hacer Reviews", "https://www.amazon.com/product-reviews/B0GYZ4D8WN/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Podcasts y Música", "https://open.spotify.com/user/31wg5yir2hbksdgigz7gqloozfny/playlists"],
+    ["Goodreads", "https://www.goodreads.com/book/show/251612051-manual-del-inadaptado-l-cido?ac=1&from_search=true&qid=HkwoBXUaLj&rank=2"],
+    ["Sobre el Autor", "https://www.amazon.com/stores/author/B0GYVD1VV3/allbooks?_encoding=UTF8&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=f1214e32-dde0-4b94-b78d-a04562abb350"],
+    ["Blog", "https://pablomera.blogspot.com/"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/MANUAL-DEL-INADAPTADO-L%C3%9ACIDO-encajar/dp/B0GYYXMR9G/ref=tmm_pap_swatch₀"],
+    ["py.jpg", WA],
+    ["bestseller.png", "https://www.bestseller.si/knjiga/9798259335431/manual-del-inadaptado-l-cido"],
+    ["orell.png", "https://www.orellfuessli.ch/shop/home/artikeldetails/A1080206593"],
+    ["th.png", "https://www.thriftbooks.com/w/manual-del-inadaptado-lcido-no-encajar-es-una-ventaja-un-manual-para-pensar-mejor-y-vivir-libre-spanish-edition_pablo-mera/59002487/#edition=75671438&idiq=89102418"],
+    ["enbook.jpeg", "https://www.enbook.cz/cs/kniha/manual-del-inadaptado-lucido_52242714"],
+    ["falter.png", "https://shop.falter.at/detail/9798259335431/manual-del-inadaptado-lcido"],
+    ["amazonjp.jpeg", "https://www.amazon.co.jp/MANUAL-DEL-INADAPTADO-L%C3%9ACIDO-encajar-ebook/dp/B0GX9ZZPCL/ref=sr_1_1"],
+    ["mercadolibre.png", "https://www.mercadolibre.com.ar/codmr9g-manual-del-inadaptado-lucido-no-encajar-es-una-ven/up/MLAU4150643514"],
+    ["ZVAB.png", "https://www.zvab.com/Manual-Inadaptado-Lcido-Pablo-Mera-Independently/32488354645/bd"],
+    ["adlibris.png", "https://www.adlibris.com/sv/bok/manual-del-inadaptado-lucido-9798259335431"],
+    ["eurobooks.png", "https://www.eurobooks.sk/sk/manual-del-inadaptado-lucido"],
+    ["bam.png", "https://www.booksamillion.com/p/Manual-Inadaptado-Lcido/Pablo-Mera/9798259335431"],
+    ["walmart.png", "https://www.walmart.com/ip/Manual-del-Inadaptado-L-cido-No-encajar-es-una-Ventaja-Un-manual-para-pensar-mejor-y-vivir-libre-Paperback-9798259335431/20115812885?classType=REGULAR&from=/search"]
+  ], nav: [4, 2] },
 
-        document.addEventListener('click', () => {
-            audio.play().catch(e => console.log('Audio play blocked:', e));
-        }, { once: true });
+4: { bg: "lamp.jpg", title: "EL JARDÍN DE LOS QUE VOLVIERON",
+  sub: ["Caer es la única forma de volar", "Autora: Vanina Vergara"],
+  links: [
+    ["* NUEVO* PARA COMPRAR ESTE LIBRO EN PARAGUAY", WA],
+    ["Visita la cuenta de Instagram de Luma", "https://www.instagram.com/vanina.vergara.ok/"],
+    ["Reseña hablada", "https://youtu.be/qv4WxIgudWo"],
+    ["Kindle Version", "https://www.amazon.com/dp/B0H2SXVWR5"],
+    ["Tapa Blanda", "https://www.amazon.com/dp/B0H2VKMWZ1"],
+    ["Tapa Dura", "https://www.amazon.com/dp/B0H2VXDQY7"],
+    ["Leer Gratis", "https://www.amazon.com/dp/B0H2VKMWZ1?asin=B0H2SXVWR5&revisionId=c1896104&format=3&depth=1"],
+    ["Hacer un Review", "https://www.amazon.com/product-reviews/B0H2VKMWZ1/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Podcasts y Música", "https://open.spotify.com/user/317ykrwrwfzqf42uw75bcp3awzqi/playlists"],
+    ["Goodreads", "https://www.goodreads.com/book/show/252653890-el-jard-n-de-los-que-volvieron?ac=1"],
+    ["Si te interesa mi historia conversemos por Whatsapp", "https://calendar.app.google/qPbm4PQfsSatFHAV9"],
+    ["Mirar el Video Temático", "https://u.pcloud.link/publink/show?code=XZTb4i5ZmCyyqkqE9yzMY5AzcV4oGRBQcwRX"],
+    ["Sobre el Autor", "https://www.amazon.com/stores/author/B0GX6FYBXK/allbooks?ingress=0&visitId=eb5af085-1ace-48ee-9c61-d47621676faa&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=cc3fa529-e2e6-4fce-8dd8-10e038c3bc76"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/dp/B0H2VKMWZ1"],
+    ["eurobooks.png", "https://www.eurobooks.sk/sk/el-jardin-de-los-que-volvieron"],
+    ["th.png", "https://www.thriftbooks.com/w/el-jardn-de-los-que-volvieron-caer-es-la-nica-forma-de-volar-spanish-edition_vanina-vergara/59290539/#edition=75880509&idiq=89447603"],
+    ["enbook.jpeg", "https://www.enbook.cz/cs/kniha/el-jardin-de-los-que-volvieron_52532663"],
+    ["bestseller.png", "https://www.bestseller.si/knjiga/9798198466708/el-jard-n-de-los-que-volvieron"],
+    ["libristo.jpg", "https://www.libristo.hu/en/book/el-jardin-de-los-que-volvieron_52532663"],
+    ["amazonjp.jpeg", "https://www.amazon.co.jp/El-Jard%C3%ADn-los-que-Volvieron-ebook/dp/B0H2SXVWR5/ref=sr_1_3"],
+    ["mercadolibre.png", "https://www.mercadolibre.com.ar/codmwz1-el-jardin-de-los-que-volvieron-caer-es-la-unica-fo/up/MLAU4119013671"]
+  ], nav: [5, 3] },
 
-        // Link validation logging
-        console.log('Page 1 loaded - Grid navigation links initialized');
-    </script>
+5: { bg: "EJDL.jpg", title: "EL JARDÍN DE LUMA",
+  sub: ["*Precuela de EL JARDÍN DE LOS QUE VOLVIERON*", "Caer es la única forma de volar"],
+  links: [
+    ["* NUEVO* PARA COMPRAR ESTE LIBRO EN PARAGUAY", WA],
+    ["Visita la cuenta de Instagram de Luma", "https://www.instagram.com/vanina.vergara.ok/"],
+    ["Reseña hablada", "https://youtu.be/qv4WxIgudWo"],
+    ["Kindle Version", "https://www.amazon.com/dp/B0H4C5M8CF"],
+    ["Tapa Blanda", "https://www.amazon.com/dp/B0H4CZN1B7"],
+    ["Tapa Dura", "https://www.amazon.com/dp/B0H4DBT226"],
+    ["Leer Gratis", "https://www.amazon.com/dp/B0H4CZN1B7?asin=B0H4CZN1B7&revisionId=&format=4&depth=1"],
+    ["Hacer un Review", "https://www.amazon.com/product-reviews/B0H4CZN1B7/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Google Books", "https://www.google.com.py/books/edition/El_Jard%C3%ADn_de_Luma/uWYd0gEACAAJ?hl=es-419"],
+    ["Podcasts y Música", "https://open.spotify.com/user/317ykrwrwfzqf42uw75bcp3awzqi/playlists"],
+    ["Goodreads", "https://www.goodreads.com/book/show/253521795-el-jard-n-de-luma"],
+    ["Si te interesa mi historia conversemos por Whatsapp", "https://calendar.app.google/qPbm4PQfsSatFHAV9"],
+    ["Mirar el Video Temático", "https://u.pcloud.link/publink/show?code=XZb84i5ZDXb6yjNksmRrqxYV7MX4xRCcUSM7"],
+    ["Sobre el Autor", "https://www.amazon.com/stores/author/B0GX6FYBXK/allbooks?ingress=0&visitId=eb5af085-1ace-48ee-9c61-d47621676faa&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=cc3fa529-e2e6-4fce-8dd8-10e038c3bc76"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/dp/B0H4CZN1B7"],
+    ["iber.png", "https://www.iberlibro.com/Jard%C3%ADn-Luma-Caer-%C3%BAnica-forma-volar/32463405333/bd"],
+    ["th.png", "https://www.thriftbooks.com/w/el-jardn-de-luma-caer-es-la-nica-forma-de-volar-spanish-edition_vanina-vergara/59409631/#edition=75967641&idiq=89602182"],
+    ["enbook.jpeg", "https://www.enbook.cz/cs/kniha/el-jardin-de-luma_52826456"],
+    ["adlibris.png", "https://www.adlibris.com/fi/kirja/el-jardin-de-luma-9798180449900"],
+    ["bam.png", "https://www.booksamillion.com/p/9798180449900"],
+    ["walmart.png", "https://www.walmart.com/ip/El-Jard-n-de-Luma-Caer-es-la-nica-forma-de-volar-Paperback-798180449900/20368213239?classType=REGULAR&from=/search"],
+    ["big.png", "https://bigshopper.es/product/el-jardin-de-luma-caer-es-la-unica-forma-volar-3628560774.htm"],
+    ["ZVAB.png", "https://www.zvab.com/Jardn-Luma-Vergara-Vanina-Independently-published/32478821506/bd"],
+    ["eurobooks.png", "https://www.eurobooks.sk/sk/el-jardin-de-luma"],
+    ["Foyles.png", "https://www.foyles.co.uk/book/el-jardin-de-luma/vanina-vergara/9798180449900"],
+    ["libristo.jpg", "https://www.libristo.hu/hu/szerzok/Vanina%20Vergara"],
+    ["bol.jpg", "https://www.bol.com/nl/nl/p/el-jardin-de-luma/9300000307521315/"],
+    ["mercadolibre.png", "https://n9.cl/732ea"],
+    ["saxo.jpg", "https://www.saxo.com/dk/el-jardin-de-luma_bog_9798180449900"],
+    ["py.jpg", WA],
+    ["bestseller.png", "https://www.bestseller.si/knjiga/9798180449900/el-jard-n-de-luma"],
+    ["donner.png", "https://www.donner.nl/en/products/el-jardin-de-luma-9798180449900/"]
+  ], nav: [6, 4] },
+
+6: { bg: "crc.jpg", title: "CARACOL – Menú de Autor",
+  sub: ["Memorias de la Discoteca que Transformó la Noche", "Autor: Pablo Mera"],
+  links: [
+    ["* NUEVO* PARA COMPRAR ESTE LIBRO EN PARAGUAY", WA],
+    ["Reseña hablada", "https://open.spotify.com/episode/35Ny2CCMmZKdwnC1mBgxEO?si=3Q3xG8BDQyehEo_TzRTfVw"],
+    ["Visita la cuenta de Instagram de Caracol", "https://www.instagram.com/caracol.menudeautor/"],
+    ["Kindle Version", "https://www.amazon.com/dp/B0H2RT4F8M"],
+    ["Tapa Blanda", "https://www.amazon.com/dp/B0H3KWW8F6"],
+    ["Tapa Dura", "https://www.amazon.com/dp/B0H3KGMQVJ"],
+    ["Leer Gratis", "https://www.amazon.com/dp/B0H2RT4F8M/ref=sr_1_1?sr=8-1&asin=B0H2RT4F8M&revisionId=d42c7994&format=3&depth=1"],
+    ["Hacer un Review", "https://www.amazon.com/product-reviews/B0H2RT4F8M/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Google Books", "https://www.google.com.py/books/edition/CARACOL_Men%C3%BA_de_Autor/UXkT0gEACAAJ?hl=es-419"],
+    ["Goodreads", "https://www.goodreads.com/book/show/252917998-caracol-men-de-autor?ac=1"],
+    ["Para descargar Playlist Gratis como MP3", "https://u.pcloud.link/publink/show?code=XZyCLi5Zf8ADzhNMCTy74VqPvsHDJjrQrpPk"],
+    ["Mirar el Video Temático", "https://u.pcloud.link/publink/show?code=XZa84i5ZAn5YWQdI4Em0zeghRhPxUkUi2pIX"],
+    ["Sobre el Autor", "https://www.amazon.com/stores/author/B0GYVD1VV3/allbooks?_encoding=UTF8&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=f1214e32-dde0-4b94-b78d-a04562abb350"],
+    ["Blog", "https://pablomera.blogspot.com/"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/dp/B0H3KGMQVJ"],
+    ["iber.png", "https://www.iberlibro.com/servlet/SearchResults?ds=20&kn=CARACOL%20Men%FA%20de%20Autor&sts=t&ref_=ds_ac_d_21"],
+    ["th.png", "https://www.thriftbooks.com/w/caracol-men-de-autor-memorias-de-la-discoteca-que-transform-la-noche-spanish-edition_pablo-mera/59344303/#edition=75921165&idiq=89514898"],
+    ["enbook.jpeg", "https://www.enbook.cz/cs/kniha/caracol-menu-de-autor_52750793"],
+    ["Foyles.png", "https://www.foyles.co.uk/book/caracol-men-de-autor/pablo-mera/9798199435444"],
+    ["better.png", "https://betterread.com.au/book/caracol-men-de-autor-memorias-de-la-discoteca-que-transform-la-noche.do"],
+    ["bam.png", "https://www.booksamillion.com/p/CARACOL-Men-Autor/Pablo-Mera/9798199435444"],
+    ["adlibris.png", "https://www.adlibris.com/fi/kirja/caracol-menu-de-autor-9798199435444"],
+    ["nalda.png", "https://nalda.ch/products/9798199435444"],
+    ["big.png", "https://bigshopper.nl/product/caracol-menu-de-autor-memorias-la-discoteca-que-transformo-noche-3659403867.htm"],
+    ["walmart.png", "https://shorturl.at/U9lt2"],
+    ["mercadolibre.png", "https://www.mercadolibre.com.ar/caracol-menu-de-autor--pablo-mera/up/MLAU4098069747"],
+    [["eslitelogo.png"], "https://shorturl.at/ItRW3", ["SOLO", "TAIWAN"]],
+    ["ZVAB.png", "https://www.zvab.com/CARACOL-Men-Autor-Mera-Pablo-CreateSpace/32478638848/bd"],
+    ["bestseller.png", "https://www.bestseller.si/knjiga/9798199435444/caracol-men-de-autor"],
+    ["boeken.png", "https://www.boekenportaal.sr/boek/?authortitle=pablo-mera/caracol-menu-de-autor--9798199435444"],
+    ["saxo.jpg", "https://www.saxo.com/dk/caracol-menu-de-autor_bog_9798199435444"],
+    ["eurobooks.png", "https://www.eurobooks.sk/sk/caracol-menu-de-autor"],
+    ["bol.jpg", "https://www.bol.com/nl/nl/p/caracol-author-s-menu/9300000316977754/"],
+    ["libristo.jpg", "https://www.libristo.bg/bg/kniga/caracol-menu-de-autor_52750793"]
+  ], nav: [7, 5] },
+
+7: { bg: "CRCENG.png", title: "CARACOL Author’s Menu",
+  sub: ["*Inside the Nightclub That Changed Nightlife Forever*", "The Story of a Unique Place, Told by Someone Who Survived to Narrate It.", "Author: Pablo Mera"],
+  links: [
+    ["Visit Caracol's Instagram account", "https://www.instagram.com/caracol.menudeautor/"],
+    ["Kindle Version", "https://www.amazon.com/dp/B0H58NG5SF"],
+    ["Paperback", "https://www.amazon.com/dp/B0H599LQGW"],
+    ["Hardcover", "https://www.amazon.com/dp/B0H594KN1H"],
+    ["Read sample", "https://www.amazon.com/dp/B0H594KN1H?sin=B0H594KN1H&revisionId=&format=4&depth=1"],
+    ["Write a Review", "https://www.amazon.com/product-reviews/B0H58NG5SF/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["To download free playlists as MP3s", "https://u.pcloud.link/publink/show?code=XZyCLi5Zf8ADzhNMCTy74VqPvsHDJjrQrpPk"],
+    ["Goodreads", "https://www.goodreads.com/book/show/253911876-caracol-author-s-menu"],
+    ["Watch the Thematic Video", "https://u.pcloud.link/publink/show?code=XZlb4i5ZLDukTVNdt2flwmFTR0BWWHCWPr3X"],
+    ["About the Author", "https://www.amazon.com/stores/author/B0GYVD1VV3/allbooks?_encoding=UTF8&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=f1214e32-dde0-4b94-b78d-a04562abb350"],
+    ["Blog", "https://pablomera.blogspot.com/"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/dp/B0H594KN1H"],
+    ["adlibris.png", "https://www.adlibris.com/fi/kirja/caracol-authors-menu-9798181534469"],
+    ["libristo.jpg", "https://www.libristo.si/sl/knjiga/caracol-author-s-menu_52861450"],
+    ["amazonjp.jpeg", "https://www.amazon.co.jp/s?k=Pablo+Mera&language=ja_JP"],
+    ["bestseller.png", "https://www.bestseller.si/knjiga/9798181534469/caracol-author-s-menu"],
+    ["feltri.png", "https://www.lafeltrinelli.it/caracol-author-s-menu-inside-libro-inglese-pablo-mera/e/9798181534469"],
+    ["bol.jpg", "https://www.bol.com/nl/nl/p/caracol-author-s-menu/9300000316977754/"],
+    ["py.jpg", WA],
+    ["saxo.jpg", "https://www.saxo.com/dk/caracol-authors-menu_bog_9798181534469"],
+    ["amazones.png", "https://www.amazon.es/-/en/Pablo-Mera/dp/B0H594KN1H/"],
+    ["ibs.png", "https://www.ibs.it/caracol-author-s-menu-inside-libro-inglese-pablo-mera/e/9798181534469"],
+    ["enbook.jpeg", "https://www.enbook.cz/cs/kniha/caracol-author-s-menu_52861450"],
+    ["ZVAB.png", "https://www.zvab.com/CARACOL-AUTHORS-MENU-Mera-Pablo-Independently/32469245829/bd"],
+    ["eurobooks.png", "https://www.eurobooks.sk/sk/caracol-authors-menu"],
+    ["abe.png", "https://www.abebooks.com/CARACOL-AUTHORS-MENU-Nightclub-Changed-Nightlife/32466745163/bd"],
+    ["walmart.png", "https://www.walmart.com/ip/Caracol-Author-s-Menu-Inside-the-Nightclub-That-Changed-Nightlife-Forever-Paperback-9798181534469/20417702086?classType=REGULAR&from=/search"]
+  ], nav: [8, 6] },
+
+8: { bg: "veng.jpg", title: "WHEN FAMILIES FRACTURE IN SILENCE",
+  sub: ["A true story of silence, loss, and a mother's fight to be seen", "Author: Vanina Vergara"],
+  links: [
+    ["Spoken Review", "https://open.spotify.com/episode/2ZsEHMdtUXzwtVT3jvO9G7?si=IWwanv2ERhq75Pfq0itE7w"],
+    ["Kindle Version", "https://www.amazon.com/When-Families-Fracture-Silence-Disappear-ebook/dp/B0GX35M57P/ref=tmm_kin_swatch₀"],
+    ["Paperback", "https://www.amazon.com/When-Families-Fracture-Silence-Disappear/dp/B0GX7TCKHD/ref=tmm_pap_swatch₀"],
+    ["Hardcover", "https://www.amazon.com/dp/B0GY8741Q3"],
+    ["Read sample", "https://www.amazon.com/When-Families-Fracture-Silence-Disappear-ebook/dp/B0GX35M57P/ref=tmm_kin_swatch_0?asin=B0GX35M57P&revisionId=e5eb7937&format=3&depth=1"],
+    ["Write a Review", "https://www.amazon.com/product-reviews/B0GX35M57P/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Handpicked Music and Podcasts", "https://open.spotify.com/user/317ykrwrwfzqf42uw75bcp3awzqi/playlists"],
+    ["Goodreads", "https://www.goodreads.com/book/show/251052005-when-families-fracture-in-silence"],
+    ["About the Author", "https://www.amazon.com/stores/author/B0GX6FYBXK/allbooks?ingress=0&visitId=eb5af085-1ace-48ee-9c61-d47621676faa&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=cc3fa529-e2e6-4fce-8dd8-10e038c3bc76"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/When-Families-Fracture-Silence-Disappear/dp/B0GX7TCKHD/ref=tmm_pap_swatch_0"],
+    ["amazonjp.jpeg", "https://www.amazon.co.jp/When-Families-Fracture-Silence-Disappear-ebook/dp/B0GX35M57P/ref=sr_1_1"],
+    [["veng.jpg", "amazon.png"], "https://www.amazon.com/When-Families-Fracture-Silence-Disappear/dp/B0GX7TCKHD/ref=tmm_pap_swatch_0"]
+  ], nav: [9, 6] },
+
+9: { bg: "peng.jpg", title: "THE LUCID MISFIT’S HANDBOOK",
+  sub: ["Exploring The Voluntarily Invisible in our Shared Life", "Author: Pablo Mera"],
+  links: [
+    ["Spoken Review", "https://open.spotify.com/episode/5InbATRatdsqyWipxhgBuv?si=9kyvXh_LSAaAJFftOWHzPA"],
+    ["Kindle Version", "https://www.amazon.com/LUCID-MISFITS-HANDBOOK-Exploring-Voluntarily-ebook/dp/B0GYMCM3N3/ref=tmm_kin_swatch₀"],
+    ["Paperback", "https://www.amazon.com/LUCID-MISFITS-HANDBOOK-Exploring-Voluntarily/dp/B0GYPK6397/ref=tmm_pap_swatch₀"],
+    ["Hardcover", "https://www.amazon.com/LUCID-MISFITS-HANDBOOK-Exploring-Voluntarily/dp/B0GYNYJFD5/ref=tmm_hrd_swatch₀"],
+    ["Read sample", "https://www.amazon.com/LUCID-MISFITS-HANDBOOK-Exploring-Voluntarily/dp/B0GYNYJFD5/ref=tmm_hrd_swatch_0?asin=B0GYNYJFD5&revisionId=&format=4&depth=1"],
+    ["Write a Review", "https://www.amazon.com/product-reviews/B0GYNYJFD5/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Handpicked Music and Podcasts", "https://open.spotify.com/user/31egimzo6jur5btr4tmxl5cbyfpe/playlists"],
+    ["Goodreads", "https://www.goodreads.com/book/show/251502207-the-lucid-misfit-s-handbook"],
+    ["About the Author", "https://www.amazon.com/stores/author/B0GYVD1VV3/allbooks?_encoding=UTF8&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=f1214e32-dde0-4b94-b78d-a04562abb350"],
+    ["Blog", "https://pablomera.blogspot.com/"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/LUCID-MISFITS-HANDBOOK-Exploring-Voluntarily/dp/B0GYPK6397/ref=tmm_pap_swatch₀"],
+    ["ibs.png", "https://www.ibs.it/lucid-misfit-s-handbook-exploring-libro-inglese-pablo-mera/e/9798259022409"],
+    ["bookshoporg.png", "https://bookshop.org/p/books/the-lucid-misfit-s-handbook-exploring-the-voluntarily-invisible-in-our-shared-life-pablo-mera/7e540685097c0cf9?ean=9798259022409&next=t"],
+    ["feltri.png", "https://www.lafeltrinelli.it/lucid-misfit-s-handbook-exploring-libro-inglese-pablo-mera/e/9798259022409"],
+    ["bookstw.png", "https://www.books.com.tw/products/F01c038522"],
+    ["bol.jpg", "https://www.bol.com/nl/nl/p/the-lucid-misfit-s-handbook-exploring-the-voluntarily-invisible-in-our-shared-life/9300000280579611/"],
+    ["th.png", "https://www.thriftbooks.com/w/the-lucid-misfits-handbook-exploring-the-voluntarily-invisible-in-our-shared-life_pablo-mera/58972239/#edition=75652406&idiq=89053598"],
+    ["enbook.jpeg", "https://www.enbook.cz/cs/kniha/the-lucid-misfit-s-handbook_52229690"],
+    ["amazonjp.jpeg", "https://www.amazon.co.jp/LUCID-MISFITS-HANDBOOK-Exploring-Voluntarily-ebook/dp/B0GYMCM3N3/ref=sr_1_2"],
+    ["eurobooks.png", "https://www.eurobooks.sk/sk/the-lucid-misfits-handbook"]
+  ], nav: [1, 8] },
+
+10: { bg: "lnqaac.png", title: "La Niña que Aprendió a Callar", sub: [], links: [],
+  tiles: [["badge.png", "https://heyzine.com/flip-book/ab7800813d.html"]], nav: [1, 9], one: true },
+
+11: { bg: "dlc.png", title: "Desde las Cicatrices", sub: [], links: [],
+  tiles: [["badge.png", "https://heyzine.com/flip-book/971834c463.html"]], nav: [12, 10], one: true },
+
+12: { bg: "lcdr.jpg", title: "LA CASA DEL REGRESO",
+  sub: ["Una mujer vuelve a la casa de su infancia y la casa le habla.", "Autora: Vanina Vergara"],
+  links: [
+    ["* NUEVO* PARA COMPRAR ESTE LIBRO EN PARAGUAY", WA],
+    ["Kindle Version", "https://www.amazon.com/dp/B0HWCMKZB9"],
+    ["Tapa Blanda", "https://www.amazon.com/dp/B0HWZBYKDS"],
+    ["Tapa Dura", "https://www.amazon.com/dp/B0HWZBYKDS"],
+    ["Leer Gratis", "https://www.amazon.com/dp/B0HWZBYKDS?asin=B0HWZBYKDS&revisionId=&format=4&depth=1"],
+    ["Hacer un Review", "https://www.amazon.com/product-reviews/B0HWZBYKDS/ref=cm_cr_dp_d_show_all_top?_encoding=UTF8&ie=UTF8&reviewerType=all_reviews"],
+    ["Podcasts y Música", "https://open.spotify.com/user/317ykrwrwfzqf42uw75bcp3awzqi/playlists"],
+    ["Goodreads", "https://www.goodreads.com/book/show/269627258-la-casa-del-regreso?ac=1"],
+    ["Sobre el Autor", "https://www.amazon.com/stores/author/B0GX6FYBXK/allbooks?ingress=0&visitId=eb5af085-1ace-48ee-9c61-d47621676faa&ref_=aufs_ap_ahdr_dsk_ab&ccs_id=cc3fa529-e2e6-4fce-8dd8-10e038c3bc76"]
+  ],
+  tiles: [
+    ["amazon.png", "https://www.amazon.com/dp/B0HWCMKZB9"],
+    ["amazon-es.png", "https://www.amazon.es/dp/B0HWCMKZB9"]
+  ], nav: [1, 11] }
+};
+
+/* Helpers */
+const FLAGS_ES = "🇪🇸 🇵🇾 🇦🇷 🇺🇾 ";
+const FLAGS_EN = "🇺🇸 🇬🇧 🇦🇺 ";
+function alt(items) {
+  return '<span class="alt">' + items.map(function (h, i) {
+    return '<span class="' + (i ? '' : 'on') + '">' + h + '</span>';
+  }).join('') + '</span>';
+}
+function btn(html, href) {
+  var ext = !href.startsWith("#");
+  return '<a class="btn" href="' + href + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + html + '</a>';
+}
+function nextPrev(n, prev) {
+  return '<div class="footer-nav">' +
+    btn(alt(['NEXT', 'SIGUIENTE']), '#' + n) +
+    btn(alt(['PREVIOUS', 'ANTERIOR']), '#' + prev) + '</div>';
+}
+function tileHTML(t) {
+  var img = t[0], url = t[1], words = t[2];
+  var inner;
+  if (Array.isArray(img)) {
+    var items = img.map(function (s) { return '<img src="' + s + '" alt="">'; });
+    if (words) items = items.concat(words.map(function (w) { return '<span class="word">' + w + '</span>'; }));
+    inner = alt(items);
+  } else {
+    inner = '<img src="' + img + '" alt="">';
+  }
+  var ext = !url.startsWith("#");
+  return '<a class="tile" href="' + url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + inner + '</a>';
+}
+function vpnNote(n) {
+  return [2,3,4,5,6,7,8,9,12].indexOf(n) >= 0 ? '<p class="vpn-note">eurobooks.sk y eslite.com solo se acceden usando VPN</p>' : '';
+}
+
+/* Build pages */
+function buildHome() {
+  return '<section class="page" id="p1" style="background:transparent">' +
+    '<div class="panel" style="background:rgba(255,255,255,.7)">' +
+    '<h1 data-split>Bibliografía</h1>' +
+    btn(alt(['<img src="py.jpg" alt="Paraguay">', '<span>*AHORA*</span>', '<span>[ EN PARAGUAY ]</span>']), WA) +
+    '<div class="grid">' + [
+      ["vesp.jpg", "#2"], ["crc.jpg", "#6"], ["pesp.jpg", "#3"], ["CRCENG.png", "#7"],
+      ["lamp.jpg", "#4"], ["veng.jpg", "#8"], ["EJDL.jpg", "#5"], ["peng.jpg", "#9"],
+      ["lnqaac.png", "#10"], ["dlc.png", "#11"], ["lcdr.jpg", "#12"],
+      ["fb.png", "https://www.facebook.com/profile.php?id=61593496896192"]
+    ].map(function (t) { return tileHTML(t); }).join('') + '</div>' +
+    btn('<span class="flagscroll"><span class="track">' + FLAGS_ES + FLAGS_ES + '</span></span>[ ESPAÑOL ]', '#2') +
+    btn('<span class="flagscroll"><span class="track">' + FLAGS_EN + FLAGS_EN + '</span></span>[ ENGLISH ]', '#7') +
+    '</div></section>';
+}
+
+function buildPage(n, d) {
+  var linkList = d.links.length ? '<hr class="lines"><ul class="links">' +
+    d.links.map(function (l) { return '<li><a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a></li>'; }).join('') +
+    '</ul>' : '';
+  var subs = d.sub.map(function (s) { return '<p class="sub">' + s + '</p>'; }).join('');
+  var grid = '<div class="grid' + (d.one ? ' one' : '') + '">' + d.tiles.map(tileHTML).join('') + '</div>';
+  return '<section class="page" id="p' + n + '" style="background-image:url(\'' + d.bg + '\')">' +
+    '<div class="panel">' +
+    '<h2 data-split>' + d.title + '</h2>' + subs + linkList +
+    (d.tiles.length ? grid : '') +
+    nextPrev(d.nav[0], d.nav[1]) + vpnNote(n) +
+    '</div></section>';
+}
+
+/* Render */
+var html = buildHome();
+Object.keys(SITE).forEach(function (k) { html += buildPage(k, SITE[k]); });
+document.getElementById("app").innerHTML = html;
+
+/* Split-text titles */
+document.querySelectorAll('[data-split]').forEach(function (el) {
+  var text = el.textContent;
+  el.setAttribute('aria-label', text);
+  el.innerHTML = Array.from(text).map(function (c, i) {
+    return '<span aria-hidden="true" style="--i:' + i + '">' + (c === ' ' ? '&nbsp;' : c) + '</span>';
+  }).join('');
+});
+
+/* Routing #1 … #12 */
+function show() {
+  var n = parseInt(location.hash.replace('#', ''), 10);
+  if (!n || n < 1 || n > 12) n = 1;
+  document.querySelectorAll('.page').forEach(function (p) { p.classList.remove('active'); });
+  document.getElementById('p' + n).classList.add('active');
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', show);
+show();
+
+/* Alternate the "alt" groups every 2 seconds */
+setInterval(function () {
+  document.querySelectorAll('.alt').forEach(function (g) {
+    var c = Array.prototype.slice.call(g.children);
+    var i = c.findIndex(function (x) { return x.classList.contains('on'); });
+    c.forEach(function (x) { x.classList.remove('on'); });
+    c[(i + 1) % c.length].classList.add('on');
+  });
+}, 2000);
+
+/* Background music: try immediately; mobile browsers may need the first touch */
+var bgm = document.getElementById('bgm');
+bgm.volume = 0.6;
+function startMusic() {
+  bgm.play().then(function () {
+    ['click', 'touchstart', 'scroll'].forEach(function (e) { document.removeEventListener(e, startMusic); });
+  }).catch(function () {});
+}
+startMusic();
+['click', 'touchstart', 'scroll'].forEach(function (e) { document.addEventListener(e, startMusic, { passive: true }); });
+</script>
 </body>
 </html>
